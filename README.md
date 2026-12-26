@@ -22,10 +22,10 @@
 skill-package/
 ├── SKILL.md
 ├── references/       4 个生成、审计、陷阱与排查规则文件
-└── scripts/          6 个解析、校验、报告安全与 Word 导出脚本
+└── scripts/          7 个解析、校验、报告安全与 Word 导出脚本（含无标注阅读版导出）
 ```
 
-共 11 个 Skill 源文件。ZIP 不包含 App 配置、API Key、环境文件、历史任务状态或运行档案。
+共 12 个 Skill 源文件。终稿验收通过后，除带【来源，位置】标注的 Word 终稿外，`make_reading_copy.py` 还会自动产出 `综述终稿-无标注阅读版.md / .docx`（仅移除来源标注、正文不变，仅供阅读，不替代审计终稿）。ZIP 不包含 App 配置、API Key、环境文件、历史任务状态或运行档案。
 
 ## 项目入口
 

@@ -75,7 +75,9 @@ python -B -c "import docx, pdfplumber, openpyxl" \
 ├── conflicts.md           # Phase 2 产出
 ├── draft.md               # Phase 3 产出（草稿，迭代修正）
 ├── audit/                 # Phase 4-5 产出（台账、脚本报告、审计总结）
-└── 综述终稿.docx           # Phase 6 产出
+├── 综述终稿.docx           # Phase 6 产出
+├── 综述终稿-无标注阅读版.docx   # Phase 6 附加产出（仅移除来源标注，仅供阅读）
+└── 综述终稿-无标注阅读版.md     # 同上 Markdown 版
 ```
 
 ## Phase 1 材料解析
@@ -212,6 +214,8 @@ python -B -X utf8 scripts/test_report_safety.py
 
 ```bash
 python -B scripts/md_to_docx.py draft.md --out 综述终稿.docx
+python -B scripts/make_reading_copy.py draft.md \
+  --out-md 综述终稿-无标注阅读版.md --out-docx 综述终稿-无标注阅读版.docx
 ```
 
 **终稿输出的必须是已通过结构验收（章节标题完整）的那一版。**
@@ -221,7 +225,10 @@ python -B scripts/md_to_docx.py draft.md --out 综述终稿.docx
 2. **audit/ 自审档案**——claim-ledger.md、numeric-report.md、
    annotation-report.md、residual-note.md（如降级）、audit-summary.md
    （含轮次记录与幻觉率自评：幻觉率 = 正式台账 unsupported 主张数 /
-   正式台账 fact 主张总数，目标 0；**不含负样本校准行**）。
+   正式台账 fact 主张总数，目标 0；**不含负样本校准行**）；
+3. **综述终稿-无标注阅读版.md / .docx**——从通过验收的终稿自动派生的**辅助阅读版**：
+   仅移除正文与表格中的【来源，位置】标注，不改写其余文字；不作为校验或举证依据，
+   不替代带标注的正式终稿与自审档案。每次生成都应与正式终稿一并产出。
 
 ## 交付前检查清单
 
@@ -269,6 +276,7 @@ python -B scripts/md_to_docx.py draft.md --out 综述终稿.docx
 
 **交付物**
 - [ ] 综述终稿为 Word 格式，且已对终稿做往返校验
+- [ ] 无标注阅读版（.md / .docx）已由终稿自动派生：仅移除【来源，位置】标注、正文内容不变，并明确标注仅供阅读、不替代审计终稿
 - [ ] 打包前已删除 `scripts/__pycache__/`
 - [ ] 泛化性自检通过（无具体数值/机构名/产品名/材料名）
 
@@ -279,7 +287,7 @@ python -B scripts/md_to_docx.py draft.md --out 综述终稿.docx
 
 - **输入**：材料包目录（docx/pdf/xlsx/txt/md，任意主题、任意数量文件）；
   可选的任务要求文档（章节结构、字数、标注格式）；
-- **输出**：综述终稿 Word + 自审档案目录；
+- **输出**：综述终稿 Word + 自审档案目录 + 无标注阅读版（.md / .docx，辅助阅读）；
 - **泛化性**：全部机制（解析、冲突识别、审计、校验）基于通用模式，
   不含任何特定测试集的章节名、指标名或数值。
 
@@ -291,6 +299,7 @@ python -B scripts/md_to_docx.py draft.md --out 综述终稿.docx
 | `scripts/verify_claims.py` | 草稿数值 vs 原文数值一致性校验 |
 | `scripts/check_annotations.py` | 来源标注有效性与缺标注扫描 |
 | `scripts/md_to_docx.py` | Markdown 终稿 → Word |
+| `scripts/make_reading_copy.py` | 终稿 → 无标注阅读版（.md / .docx，仅移除来源标注） |
 | `references/trap-patterns.md` | 四类幻觉陷阱通用模式与处置协议 |
 | `references/audit-protocol.md` | 隔离审计协议、主张台账、收敛标准 |
 | `references/generation-rules.md` | 标注格式、事实/分析判定、冲突呈现规范 |
